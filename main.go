@@ -35,6 +35,15 @@ func handler(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
+	if len(os.Args) > 1 {
+		if os.Args[1] != "replay" {
+			log.Fatal("Use replay to evaluate a CSV trace, or run without arguments to serve the workbench.")
+		}
+		if err := replay(os.Args[2:], os.Stdout); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	web, _ := fs.Sub(assets, "web")
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/run", handler)
